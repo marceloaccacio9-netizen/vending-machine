@@ -1,0 +1,41 @@
+<div class="withdrawals-history-container">
+    <h2>Minhas Retiradas</h2>
+
+    <div *ngIf="isLoading" class="loading">Carregando histórico...</div>
+
+    <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+
+    <div *ngIf="!isLoading && history.length === 0 && !errorMessage" class="empty-message">
+        Você ainda não realizou nenhuma retirada.
+    </div>
+
+    <div *ngIf="!isLoading && history.length > 0">
+        <div *ngFor="let withdrawal of history" class="withdrawal-card">
+            <div class="withdrawal-header">
+                
+                <h3>Retirada #{{ withdrawal.displayIndex }}</h3> 
+                
+                <span class="date">{{ withdrawal.withdrawalDate | date: 'dd/MM/yyyy HH:mm':'America/Sao_Paulo' }}</span>
+            </div>
+            
+            <div class="withdrawal-details">
+                
+                <div class="cost-summary">
+                  <p class="real-cost-history">
+                    <strong>Custo Real (ONG):</strong> R$ {{ withdrawal.totalCost | number: '1.2-2' }}
+                  </p>
+                  <p class="payable-cost-history">
+                    <strong>Valor Pago:</strong> R$ 0,00
+                  </p>
+                </div>
+                <h4>Itens:</h4>
+                <ul>
+                    <li *ngFor="let item of withdrawal.items">
+                        {{ item.quantity }}x {{ item.dish.name }} 
+                        <span class="item-cost-detail">(Custo unitário: R$ {{ item.costAtTime | number: '1.2-2' }})</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

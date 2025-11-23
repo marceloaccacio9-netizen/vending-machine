@@ -1,0 +1,441 @@
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 200px;
+}
+
+.dishes-container {
+  margin-bottom: 2rem;
+  margin-left: 0;
+  flex: 2;
+  min-width: 300px;
+}
+
+.cart-container {
+  margin-top: 25px;
+  margin-right: 0;
+  flex: 1; /* Ocupa 1/4 do espaço */
+  min-width: 250px;
+  background-color: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  height: fit-content; /* Altura se ajusta ao conteúdo */
+  position: sticky;
+  top: 100px; /* "Gruda" abaixo do header */
+}
+
+h2 {
+  margin-top: 25px;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 10px;
+
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.dishes-grid {
+  display: grid;
+  grid-template-columns: 1fr; 
+  gap: 20px;
+}
+
+.dish-card {
+  background: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.dish-card h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1.15rem;
+  color: var(--text-color);
+}
+
+.dish-card p {
+  margin: 0 0 0.5rem 0;
+  flex-grow: 1; 
+}
+
+.dish-card .price {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 1rem;
+}
+
+.dish-card .lead-time {
+  font-size: 0.8rem;
+  color: var(--text-color-light);
+  margin-bottom: 1rem;
+}
+
+.add-button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  background-color: var(--primary-color);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.add-button:hover {
+  background-color: var(--primary-color-dark);
+}
+
+/* --- Carrinho --- */
+.empty-cart {
+  color: var(--text-color-light);
+  text-align: center;
+  padding: 20px 0;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.item-info span {
+  display: block;
+}
+.item-info span:first-child {
+  font-weight: 500;
+}
+.item-info span:last-child {
+  font-size: 1rem;
+  color: var(--text-color-light);
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+}
+.quantity-controls button {
+  background-color: var(--border-color);
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.quantity-controls span {
+  padding: 0 12px;
+  font-weight: 500;
+}
+
+.cart-total, .cart-lead-time {
+  text-align: right;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 15px;
+}
+.cart-total strong, .cart-lead-time strong {
+  color: var(--text-color);
+}
+
+.checkout-button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  background-color: var(--secondary-color); /* Verde */
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-top: 20px;
+}
+.checkout-button:hover {
+  background-color: #059669; /* Verde mais escuro */
+}
+
+/* --- MEDIA QUERY PARA MOBILE (Dish Store) --- */
+@media (max-width: 768px) {
+  .container {
+    /* Remove o gap horizontal e define um gap vertical pequeno */
+    gap: 30px 0; 
+    flex-direction: column; /* Garante empilhamento vertical */
+  }
+
+  .dishes-container {
+    /* Remove a margem inferior que pode estar somando ao gap */
+    margin-bottom: 0; 
+  }
+
+  .cart-container {
+    position: static; 
+    top: auto;
+    width: 100%; /* Garante que ocupe a largura total */
+    margin-right: 0;
+  }
+
+  .dishes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Overlay de Loading Local */
+.loading-overlay-local {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  color: white;
+}
+
+.loading-overlay-local .spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #3498db;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+.loading-overlay-local .loading-message {
+  text-align: center;
+  font-size: 16px;
+}
+
+.loading-overlay-local .loading-message p {
+  margin: 5px 0;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Bloco de preço no card do item */
+.price-container {
+  margin-top: 10px;
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+
+  margin-bottom: 0.5rem;
+}
+
+/* Custo real (pequeno e cinza) */
+.real-cost {
+  font-size: 0.75rem; /* Pequeno */
+  color: #777; /* Suave */
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* Valor a pagar (grande e verde) */
+.payable-cost {
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: #007b00; /* Verde para destacar a gratuidade */
+  margin: 4px 0 0 0;
+}
+
+
+/* Altera o item-info para empilhar nome e preços */
+.cart-item .item-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-grow: 1;
+}
+
+.cart-item-price-details {
+  display: flex;
+  flex-direction: column;
+  margin-top: 5px; /* Espaço do nome do item */
+}
+
+.real-cost-cart {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.payable-cost-cart {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.cart-total {
+  display: flex;
+  flex-direction: column; /* Empilha os totais */
+  align-items: flex-end; /* Alinha à direita */
+  margin-top: 15px;
+}
+
+.real-cost-total {
+  font-size: 0.9rem;
+  color: #555;
+  font-weight: normal;
+}
+
+.payable-cost-total {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #000;
+  margin-top: 5px;
+}
+
+.checkout-button {
+  background-color: #007b00;
+}
+
+.checkout-button:hover {
+  background-color: #005a00;
+}
+
+.empty-message {
+  text-align: center; 
+
+  
+  padding: 40px 20px; 
+  margin-top: 20px;
+  
+  color: #777;
+  font-style: italic;
+  font-size: 1.1rem;
+  
+  background-color: #f9f9f9;
+  border: 1px dashed #ddd;
+  border-radius: 8px;
+}
+
+/* --- Estilos para o Grid de Itens --- */
+.dishes-grid {
+    /* Ajusta o grid para 2 colunas em desktop e 1 coluna em mobile */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 20px;
+}
+
+.dish-card {
+    /* Garante que o card é um container flexível */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Importante para o canto arredondado da imagem */
+}
+
+/* --- Imagem do Produto no Card (Cliente) --- */
+.dish-image-container {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    border-radius: 12px 12px 0 0;
+    margin-bottom: 15px;
+}
+
+.dish-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease-in-out;
+}
+
+
+.dish-card:hover .dish-image-container img {
+    /* Efeito sutil no hover para interação */
+    transform: scale(1.05);
+}
+
+/* --- Miniatura na Cesta (Carrinho) --- */
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.cart-item img {
+    width: 50px; /* Tamanho da miniatura na cesta */
+    height: 50px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0; /* Impede que o flexbox encolha a imagem */
+}
+
+/* --- ESTILOS DE MENSAGEM (TOAST) --- */
+.toast-message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    color: white;
+    z-index: 99999; /* Bem alto para ficar acima de tudo */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    min-width: 280px;
+    text-align: center;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.success {
+    background-color: #28a745; /* Verde Sucesso */
+}
+
+.error {
+    background-color: #dc3545; /* Vermelho Erro */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+
+  .container-loading {
+    display: flex;
+    flex-direction: column; /* Garante alinhamento vertical */
+    justify-content: center; /* Centraliza verticalmente */
+    align-items: center;     /* Centraliza horizontalmente */
+    min-height: 60vh;        /* Força a altura para pegar o meio da tela */
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;  /* Garante que o padding não estoure a largura */
+  }
+
+    .dishes-grid {
+      /* Garante uma coluna em mobile */
+      grid-template-columns: 1fr;
+    }
+
+    /* AJUSTE DAS MENSAGENS DE CONFIRMAÇÃO (TOAST) */
+   .toast-message {
+       left: 20px;           /* Margem esquerda */
+       right: 20px;          /* Margem direita (força a centralização) */
+       width: auto;          /* Deixa a largura automática baseada nas margens */
+       min-width: unset;     /* Remove a largura mínima do desktop */
+       
+       top: 20px;            /* Distância do topo */
+       font-size: 0.9rem;    /* Texto levemente menor para caber melhor */
+       padding: 15px;        /* Padding confortável */
+       
+       /* Garante que o texto fique centralizado dentro da caixa */
+       display: flex;        
+       align-items: center;
+       justify-content: center;
+   }
+}
